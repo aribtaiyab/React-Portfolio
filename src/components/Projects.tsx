@@ -1,376 +1,361 @@
 import { memo } from 'react';
 import { m } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Bot,
+  Bug,
+  ClipboardCheck,
+  Eye,
+  FileText,
+  Languages,
+  MessageSquareText,
+  SlidersHorizontal,
+  Sparkles,
+  Terminal,
+  Volume2,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import { FaGithub as Github } from 'react-icons/fa6';
 import accessai from './accessai.png';
-import image1 from './image1.png';
-import image2 from './image2.png';
-import image3 from './image3.png';
-import image4 from './image4.png';
-import pythonImg from './python project.jpeg';
+import codecraft from './codecraft.jpg';
 
-type ProjectCard = {
-  title: string;
+interface ProjectFeature {
+  icon: LucideIcon;
+  title?: string;
   description: string;
+}
+
+interface Project {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  features: ProjectFeature[];
   tech: string[];
   image: string;
-  github: string;
-  live?: string;
-  glow: string;
-  borderColor: string;
-  hoverBorder: string;
-  featured?: boolean;
-  badge?: string;
-  features?: string[];
-};
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  imageBackdropClass: string;
+  liveUrl: string;
+  githubUrl: string;
+}
 
-const projects: ProjectCard[] = [
+const projects: Project[] = [
   {
-    title: "Access AI",
-    description: "AI-powered Chrome Extension that explains, summarizes, translates, and answers questions directly on any webpage without leaving the current tab.",
-    tech: ["React.js", "Tailwind CSS", "Supabase", "Groq API", "Chrome Extension API"],
-    image: accessai,
-    github: "https://github.com/aribtaiyab/ACCESSAI",
-    live: "https://accessai-frontend.vercel.app/",
-    glow: "rgba(212, 175, 55, 0.08)",
-    borderColor: "border-[#D4AF37]/30",
-    hoverBorder: "group-hover:border-[#D4AF37]/60 group-hover:-translate-y-1",
-    featured: true,
-    badge: "⭐ Featured Project",
+    id: 'access-ai',
+    index: '01',
+    title: 'Access AI',
+    subtitle: 'AI-Powered Browser Assistant',
+    description:
+      'An AI-powered browser assistant that works across webpages, helping users understand, simplify, summarize, translate, and interact with webpage content through contextual AI assistance.',
     features: [
-      "✨ Explain Text",
-      "📄 Summarize",
-      "🌍 Translate 150+ Languages",
-      "💬 Ask This Page"
-    ]
+      {
+        icon: Sparkles,
+        description: 'AI-powered assistance on any webpage.',
+      },
+      {
+        icon: MessageSquareText,
+        description: 'Ask This Page for contextual questions and answers.',
+      },
+      {
+        icon: FileText,
+        description: 'Summarize and simplify webpage content.',
+      },
+      {
+        icon: Languages,
+        description: 'Translate content into 150+ languages.',
+      },
+      {
+        icon: Volume2,
+        description: 'Text-to-speech functionality.',
+      },
+      {
+        icon: Zap,
+        description: 'Instant contextual explanations and assistance.',
+      },
+    ],
+    tech: ['React.js', 'Tailwind CSS', 'Supabase', 'Groq API', 'Chrome Extension API'],
+    image: accessai,
+    imageWidth: 522,
+    imageHeight: 462,
+    imageAlt: 'Access AI Chrome extension popup displaying page summary, translate, speak, and Ask This Page controls',
+    imageBackdropClass: 'from-[#16181f] via-[#0d0e12] to-[#08080a]',
+    liveUrl: 'https://accessai-frontend.vercel.app/',
+    githubUrl: 'https://github.com/aribtaiyab/ACCESSAI',
   },
   {
-    title: "Currency Calculator",
-    description: "Currency conversion application with clean interface and real-time calculations.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: image2,
-    github: "https://github.com/aribtaiyab/Currency-Converter",
-    glow: "rgba(212, 175, 55, 0.05)",
-    borderColor: "border-accent-gold/10",
-    hoverBorder: "group-hover:border-accent-gold/30 group-hover:-translate-y-1"
+    id: 'codecraft',
+    index: '02',
+    title: 'CodeCraft',
+    subtitle: 'AI-Powered Python Learning & Practice Platform',
+    description:
+      'An interactive platform that helps students learn Python, practice programming, understand coding errors, and improve their coding skills with AI assistance.',
+    features: [
+      {
+        icon: Terminal,
+        title: 'Online Python Compiler',
+        description: 'Write and execute Python code directly on the platform.',
+      },
+      {
+        icon: Bot,
+        title: 'AI Mentor',
+        description: 'Get code explanations, programming assistance, and automatically generated MCQs.',
+      },
+      {
+        icon: Bug,
+        title: 'Smart Debugging',
+        description: 'Identify coding errors and receive suggestions to fix them.',
+      },
+      {
+        icon: Eye,
+        title: 'Output Prediction & Code Visualization',
+        description: 'Understand program execution and how code produces results.',
+      },
+      {
+        icon: SlidersHorizontal,
+        title: 'CodeRefine',
+        description: 'Improve code performance, readability, and simplicity.',
+      },
+      {
+        icon: ClipboardCheck,
+        title: 'AI Test Lab',
+        description: 'Take customized coding tests and timed assessments with performance analysis.',
+      },
+    ],
+    tech: [
+      'React.js',
+      'JavaScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'Supabase',
+      'PostgreSQL',
+      'Gemini API',
+      'Piston API',
+      'Monaco Editor',
+      'REST APIs',
+      'Git',
+      'GitHub',
+    ],
+    image: codecraft,
+    imageWidth: 1905,
+    imageHeight: 870,
+    imageAlt: 'CodeCraft Python 3.12 Developer Studio landing page showing binary search execution and memory trace visualizer',
+    imageBackdropClass: 'from-[#1a1510] via-[#0e0c09] to-[#080706]',
+    liveUrl: 'https://code-craft-21.vercel.app/',
+    githubUrl: 'https://github.com/aribtaiyab/CodeCraft',
   },
-  {
-    title: "Amazon Clone",
-    description: "Responsive Amazon-inspired e-commerce interface.",
-    tech: ["HTML", "CSS"],
-    image: image4,
-    github: "https://github.com/aribtaiyab/amazon-clone",
-    glow: "rgba(232, 201, 106, 0.05)",
-    borderColor: "border-soft-gold/10",
-    hoverBorder: "group-hover:border-soft-gold/30 group-hover:-translate-y-1"
-  },
-  {
-    title: "Stone Paper Scissors Game",
-    description: "Interactive browser-based game with score tracking.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: image3,
-    github: "https://github.com/aribtaiyab/StonePaperScissors",
-    glow: "rgba(243, 229, 171, 0.05)",
-    borderColor: "border-soft-champagne/10",
-    hoverBorder: "group-hover:border-soft-champagne/30 group-hover:-translate-y-1"
-  },
-  {
-    title: "Python Calculator",
-    description: "Desktop calculator application built using Python GUI.",
-    tech: ["Python", "Tkinter"],
-    image: pythonImg,
-    github: "https://github.com/aribtaiyab/calculater-python-",
-    glow: "rgba(165, 243, 252, 0.05)",
-    borderColor: "border-soft-cyan/10",
-    hoverBorder: "group-hover:border-soft-cyan/30 group-hover:-translate-y-1"
-  },
-  {
-    title: "Google Clone",
-    description: "Modern Google homepage recreation with responsive design.",
-    tech: ["HTML", "Tailwind CSS"],
-    image: image1,
-    github: "https://github.com/aribtaiyab/Google-Clone",
-    glow: "rgba(212, 175, 55, 0.05)",
-    borderColor: "border-accent-gold/10",
-    hoverBorder: "group-hover:border-accent-gold/30 group-hover:-translate-y-1"
-  }
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      delay: index * 0.1,
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+    },
+  }),
+};
+
 export const Projects = memo(function Projects() {
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        delay: i * 0.08,
-        ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number]
-      }
-    })
-  };
-
   return (
-    <section id="projects" className="py-16 md:py-20 lg:py-24 relative bg-[#050505] overflow-hidden">
-      <style>{`
-        @keyframes goldShine {
-          0%, 80%, 100% { opacity: 0; transform: translateX(-100%); }
-          90% { opacity: 1; transform: translateX(100%); }
-        }
-        @keyframes reflectionSweep {
-          0%, 80%, 100% { transform: translateX(-100%) skewX(-12deg); }
-          90% { transform: translateX(200%) skewX(-12deg); }
-        }
-        @keyframes breathe {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.6; transform: scale(1.05); }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-2px); }
-        }
-        @keyframes featuredSweep {
-          0% { transform: translateX(-120%); }
-          100% { transform: translateX(120%); }
-        }
-        .featured-card {
-          transform: translateZ(0);
-        }
-        .card-3d-wrapper {
-          perspective: 1200px;
-        }
-        .card-3d-inner {
-          transform-style: preserve-3d;
-          transition: transform 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 350ms ease;
-        }
-        .card-3d-wrapper:not(.featured-card):hover .card-3d-inner {
-          transform: rotateX(4deg) rotateY(-4deg) translateY(-10px) scale(1.03);
-          box-shadow: 0 30px 50px -10px rgba(0,0,0,0.9), 0 0 25px rgba(212,175,55,0.15), inset 0 1px 2px rgba(255,255,255,0.2);
-        }
-        .featured-card:hover .card-3d-inner {
-          transform: translateY(-4px) scale(1.005);
-          box-shadow: 0 16px 28px -14px rgba(0,0,0,0.7), 0 0 20px rgba(212,175,55,0.12);
-        }
-        .featured-card:hover .featured-image {
-          transform: scale(1.035);
-        }
-        .featured-card::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: 18px;
-          padding: 1px;
-          background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
-          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
-          opacity: 0.75;
-          pointer-events: none;
-          animation: featuredSweep 5.4s linear infinite;
-        }
-        .card-3d-content {
-          transform: translateZ(20px);
-        }
-        .card-3d-float {
-          animation: float 6s ease-in-out infinite;
-        }
-      `}</style>
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="relative overflow-hidden bg-[#050505] py-16 md:py-20 lg:py-24"
+    >
+      {/* Restrained ambient lighting */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.06),transparent_55%)]" />
+      <div className="pointer-events-none absolute left-0 top-0 h-[1px] w-full bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
 
-      {/* Background enhancements */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(212,175,55,0.02),transparent_20%,transparent_80%,rgba(212,175,55,0.02))] pointer-events-none" />
-      <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
-
-      {/* Ambient glowing orbs */}
-      <div className="absolute top-[30%] left-[15%] w-[400px] h-[400px] rounded-full bg-[#D4AF37]/[0.05] blur-[120px] pointer-events-none animate-[breathe_8s_infinite]" />
-      <div className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] rounded-full bg-[#D4AF37]/[0.04] blur-[150px] pointer-events-none animate-[breathe_12s_infinite]" />
-
-      {/* Separators */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
-      
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Title */}
+      <div className="container relative z-10 mx-auto px-5 sm:px-6 md:px-10 lg:px-12">
+        <div className="mx-auto max-w-6xl">
+          {/* Section Header */}
           <m.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex items-center gap-4 md:gap-6 w-full mb-10 md:mb-16 select-none group relative overflow-hidden"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-10 md:mb-12"
           >
-            <div className="relative flex items-center justify-center w-3 h-3">
-              <div className="absolute inset-0 bg-[#D4AF37] rotate-45 transform scale-50 shadow-[0_0_12px_#D4AF37] group-hover:scale-75 transition-transform duration-500" />
+            <div className="flex w-full select-none items-center gap-4 md:gap-5">
+              <div className="relative flex h-3 w-3 shrink-0 items-center justify-center">
+                <div className="h-2 w-2 rotate-45 bg-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.6)]" />
+              </div>
+
+              <h2
+                id="projects-heading"
+                className="whitespace-nowrap bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37] bg-clip-text font-serif text-xl font-bold uppercase tracking-[0.18em] text-transparent md:text-2xl"
+              >
+                Featured Projects
+              </h2>
+
+              <div className="h-[1px] flex-grow bg-gradient-to-r from-[#D4AF37]/45 via-[#D4AF37]/15 to-transparent" />
             </div>
-            
-            <h2 className="text-lg md:text-xl lg:text-2xl font-serif font-bold tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF8D6] to-[#D4AF37] uppercase whitespace-nowrap drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] relative">
-              Featured Projects
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 mix-blend-overlay" style={{ animation: 'goldShine 10s infinite' }} />
-            </h2>
-            
-            <div className="relative flex-grow h-[1px] bg-gradient-to-r from-[#D4AF37]/60 via-[#D4AF37]/10 to-transparent overflow-hidden">
-              <div className="absolute top-0 bottom-0 w-[50%] bg-gradient-to-r from-transparent via-[#FFF8D6] to-transparent opacity-50" style={{ animation: 'reflectionSweep 8s infinite' }} />
-            </div>
+
+            <p className="mt-3 max-w-2xl pl-7 text-sm font-light leading-relaxed text-zinc-400 md:pl-8">
+              Two flagship AI-powered projects built to solve real-world problems in web productivity and programming education.
+            </p>
           </m.div>
 
-          {/* Cards Grid */}
-          <div className="space-y-8 md:space-y-10">
-            {(() => {
-              const featuredProject = projects[0];
-              const remainingProjects = projects.slice(1);
-              const featuredTags = featuredProject?.features ?? [];
+          {/* Balanced Two-Column Project Grid */}
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-7">
+            {projects.map((project, index) => (
+              <m.article
+                key={project.id}
+                custom={index}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.12 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/20 bg-[#0A0A0C]/90 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/45 hover:shadow-[0_20px_48px_rgba(0,0,0,0.7),0_0_0_1px_rgba(212,175,55,0.12)]"
+              >
+                {/* Top edge hairline highlight */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
-              return (
-                <>
-                  <m.div
-                    custom={0}
-                    variants={cardVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-                    className="card-3d-wrapper featured-card w-full h-full card-3d-float"
-                    style={{ animationDelay: '0.2s' }}
-                  >
-                    <div className="card-3d-inner relative flex flex-col overflow-hidden rounded-[18px] border border-[#D4AF37]/25 bg-[#0A0A0A]/85 backdrop-blur-2xl shadow-[0_12px_28px_rgba(0,0,0,0.5),0_0_16px_rgba(212,175,55,0.08)] group">
-                      <div className="absolute inset-0 rounded-[18px] pointer-events-none group-hover:border group-hover:border-[#D4AF37]/45 transition-colors duration-350 z-20" />
-                      <div className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-[#D4AF37]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350 pointer-events-none z-0" />
-                      <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay rounded-[18px] pointer-events-none z-0" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
-                      <div className="absolute inset-0 overflow-hidden rounded-[18px] pointer-events-none z-20">
-                        <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 8s infinite' }} />
-                      </div>
-
-                      <div className="grid md:grid-cols-1 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-                        <div className="card-3d-content relative min-h-[240px] sm:min-h-[260px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-[#D4AF37]/20 bg-[#050505] rounded-t-[17px] lg:rounded-t-none lg:rounded-l-[17px]">
-                          <img
-                            src={featuredProject.image}
-                            alt={featuredProject.title}
-                            loading="eager"
-                            decoding="async"
-                            className="featured-image absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-350 group-hover:scale-[1.035]"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0A0A]/80 pointer-events-none" />
-                        </div>
-
-                        <div className="card-3d-content relative flex flex-col p-4 sm:p-5 lg:p-6 z-10 bg-gradient-to-b from-transparent to-[#050505]">
-                          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-1 text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.25em] text-[#F4E0A8] shadow-[0_0_16px_rgba(212,175,55,0.1)] mb-3">
-                            <span className="text-[12px]">⭐</span>
-                            <span>Featured Project</span>
-                          </div>
-                          <h3 className="text-lg sm:text-xl font-serif font-bold text-[#FFF7DD] mb-2.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                            {featuredProject.title}
-                          </h3>
-                          <p className="text-gray-300 text-[12px] sm:text-[13px] leading-5 sm:leading-6 mb-3 sm:mb-4 font-light">
-                            {featuredProject.description}
-                          </p>
-
-                          <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
-                            {featuredTags.map((feature, featureIdx) => (
-                              <span key={featureIdx} className="text-[8px] sm:text-[9px] font-medium tracking-[0.2em] uppercase px-2.5 py-1.5 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-full text-[#F6E2A5] shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-md">
-                                {feature}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="flex flex-wrap gap-2 mb-4 sm:mb-5">
-                            {featuredProject.tech.map((t, tIdx) => (
-                              <span key={tIdx} className="text-[8px] sm:text-[9px] font-bold tracking-widest uppercase px-2.5 py-1.5 bg-black/50 border border-[#D4AF37]/20 rounded-full text-[#D4AF37] shadow-[0_2px_8px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="mt-auto flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3 border-t border-[#D4AF37]/10">
-                            <a href={featuredProject.live} target="_blank" rel="noopener noreferrer" className="relative group/btn text-[#F6E2A5] hover:text-[#FFF2C7] transition-all duration-300 px-3 py-2 flex items-center justify-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.45)] hover:shadow-[0_0_12px_rgba(212,175,55,0.2)] hover:bg-[#D4AF37]/20 backdrop-blur-md active:scale-95 overflow-hidden text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.2em]" aria-label="View Live Demo">
-                              <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 1.5s ease-in-out infinite' }} />
-                              <ExternalLink size={16} className="relative z-10" />
-                              <span className="relative z-10">Live Demo</span>
-                            </a>
-                            <a href={featuredProject.github} target="_blank" rel="noopener noreferrer" className="relative group/btn text-[#F6E2A5] hover:text-[#FFF2C7] transition-all duration-300 px-3 py-2 flex items-center justify-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.45)] hover:shadow-[0_0_12px_rgba(212,175,55,0.2)] hover:bg-[#D4AF37]/20 backdrop-blur-md active:scale-95 overflow-hidden text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.2em]" aria-label="View GitHub">
-                              <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 1.5s ease-in-out infinite' }} />
-                              <Github size={16} className="relative z-10" />
-                              <span className="relative z-10">GitHub</span>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </m.div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-                    {remainingProjects.map((project, idx) => (
-                      <m.div
-                        key={idx + 1}
-                        custom={idx + 1}
-                        variants={cardVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-                        className="card-3d-wrapper w-full h-full card-3d-float"
-                        style={{ animationDelay: `${(idx + 1) * 0.2}s` }}
-                      >
-                        <div className="card-3d-inner relative flex flex-col h-full rounded-[22px] bg-[#0A0A0A]/80 backdrop-blur-2xl border border-[#D4AF37]/20 shadow-[0_15px_35px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.1)] group">
-                          <div className="absolute inset-0 rounded-[22px] pointer-events-none group-hover:border group-hover:border-[#D4AF37]/50 transition-colors duration-350 z-20" />
-                          <div className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#D4AF37]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350 pointer-events-none z-0" />
-                          <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay rounded-[22px] pointer-events-none z-0" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
-
-                          <div className="absolute inset-0 overflow-hidden rounded-[22px] pointer-events-none z-20">
-                            <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 8s infinite' }} />
-                          </div>
-
-                          <div className="card-3d-content relative aspect-[16/10] sm:aspect-video rounded-t-[21px] overflow-hidden border-b border-[#D4AF37]/20 group-hover:border-[#D4AF37]/40 transition-colors duration-350 z-10 bg-[#050505]">
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              loading="lazy"
-                              decoding="async"
-                              onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.onerror = null;
-                                target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 400'%3E%3Crect fill='%23111' width='800' height='400'/%3E%3Ctext x='400' y='200' font-family='sans-serif' font-size='24' fill='%23555' text-anchor='middle' alignment-baseline='middle'%3EProject Preview%3C/text%3E%3C/svg%3E";
-                              }}
-                              className="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-350 group-hover:opacity-100 group-hover:scale-[1.05]"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0A0A] opacity-80 pointer-events-none" />
-                          </div>
-
-                          <div className="card-3d-content relative flex flex-col flex-grow p-6 md:p-8 z-10 bg-gradient-to-b from-transparent to-[#050505] rounded-b-[21px]">
-                            <h3 className="text-lg md:text-xl font-serif font-bold text-white mb-3 md:mb-4 group-hover:text-[#D4AF37] transition-colors duration-350 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                              {project.title}
-                            </h3>
-                            <p className="text-gray-300 text-[13px] md:text-sm leading-relaxed mb-6 md:mb-8 flex-grow font-light">
-                              {project.description}
-                            </p>
-
-                            <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
-                              {project.tech.map((t, tIdx) => (
-                                <span key={tIdx} className="text-[9px] md:text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 bg-black/50 border border-[#D4AF37]/20 group-hover:border-[#D4AF37]/40 rounded-full text-[#D4AF37] shadow-[0_2px_10px_rgba(0,0,0,0.5)] transition-colors duration-350 backdrop-blur-md">
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-
-                            <div className="flex items-center gap-5 mt-auto pt-4 border-t border-[#D4AF37]/10 group-hover:border-[#D4AF37]/30 transition-colors duration-350 relative">
-                              <div className="absolute top-0 left-0 w-1/2 h-[1px] bg-gradient-to-r from-[#D4AF37]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350" />
-                              <a href={project.github} target="_blank" rel="noopener noreferrer" className="relative group/btn text-gray-300 hover:text-[#D4AF37] transition-all duration-300 min-h-[44px] min-w-[44px] flex items-center justify-center -ml-2 bg-white/[0.02] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/10 backdrop-blur-md active:scale-95 overflow-hidden" aria-label="View Github">
-                                <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 1.5s ease-in-out infinite' }} />
-                                <Github size={20} className="relative z-10 group-hover/btn:scale-110 transition-transform duration-300" />
-                              </a>
-                              <a href={project.github} target="_blank" rel="noopener noreferrer" className="relative group/btn text-gray-300 hover:text-[#D4AF37] transition-all duration-300 min-h-[44px] min-w-[44px] flex items-center justify-center bg-white/[0.02] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/10 backdrop-blur-md active:scale-95 overflow-hidden" aria-label="View Live Project">
-                                <div className="absolute top-0 bottom-0 w-[150%] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" style={{ animation: 'reflectionSweep 1.5s ease-in-out infinite' }} />
-                                <ExternalLink size={20} className="relative z-10 group-hover/btn:scale-110 transition-transform duration-300" />
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </m.div>
-                    ))}
+                {/* Project Preview Frame */}
+                <div
+                  className={`relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-[#D4AF37]/15 bg-gradient-to-br ${project.imageBackdropClass}`}
+                >
+                  {/* Subtle blurred backdrop so both portrait-ish and ultrawide screenshots stay uncropped */}
+                  <img
+                    src={project.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
+                  />
+                  <div className="absolute inset-0 z-10 flex items-center justify-center p-2.5 sm:p-3">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto max-h-full w-auto max-w-full rounded-lg border border-white/[0.08] object-contain shadow-[0_10px_28px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
                   </div>
-                </>
-              );
-            })()}
+                </div>
+
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  {/* Title & Subtitle */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-xl font-bold tracking-wide text-[#FFF7DE] transition-colors duration-300 group-hover:text-[#F3E5AB] sm:text-[22px]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-1 text-[12px] font-medium tracking-[0.04em] text-[#D4AF37]/90 sm:text-[12.5px]">
+                        {project.subtitle}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-md border border-[#D4AF37]/20 bg-[#D4AF37]/[0.06] px-2 py-0.5 font-mono text-[11px] font-medium text-[#E8C96A]/85">
+                      {project.index}
+                    </span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="mt-3.5 text-[13px] font-light leading-relaxed text-zinc-300 sm:text-[13.5px]">
+                    {project.description}
+                  </p>
+
+                  {/* Key Features */}
+                  <div className="mt-5">
+                    <div className="mb-2.5 flex items-center gap-3">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]/85">
+                        Key Features
+                      </span>
+                      <div className="h-[1px] flex-grow bg-gradient-to-r from-[#D4AF37]/25 to-transparent" />
+                    </div>
+
+                    <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                      {project.features.map((feature, featureIndex) => {
+                        const Icon = feature.icon;
+                        return (
+                          <li key={featureIndex} className="flex items-start gap-2.5 text-[12px] leading-[1.45] text-zinc-300/95">
+                            <span className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#D4AF37]/20 bg-[#D4AF37]/[0.07] text-[#E8C96A]">
+                              <Icon size={11} strokeWidth={2} aria-hidden="true" />
+                            </span>
+                            <span className="min-w-0">
+                              {feature.title && (
+                                <strong className="font-semibold text-zinc-100">
+                                  {feature.title}
+                                  {' — '}
+                                </strong>
+                              )}
+                              <span className="font-light text-zinc-400">
+                                {feature.description}
+                              </span>
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Tech Stack & Action Links anchored to shared bottom baseline */}
+                  <div className="mt-auto pt-5">
+                    {/* Tech Stack */}
+                    <div>
+                      <div className="mb-2 flex items-center gap-3">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4AF37]/85">
+                          Tech Stack
+                        </span>
+                        <div className="h-[1px] flex-grow bg-gradient-to-r from-[#D4AF37]/25 to-transparent" />
+                      </div>
+                      <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} technology stack`}>
+                        {project.tech.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-md border border-[#D4AF37]/20 bg-[#D4AF37]/[0.05] px-2.5 py-1 text-[10.5px] font-medium tracking-[0.02em] text-[#E8C96A]/90 transition-colors duration-200 hover:border-[#D4AF37]/45 hover:bg-[#D4AF37]/[0.1]"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Action Links */}
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-white/[0.07] pt-4">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live demo for ${project.title}`}
+                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E8C96A] px-4 py-2 text-[12px] font-semibold tracking-[0.04em] text-[#070707] shadow-[0_4px_14px_rgba(212,175,55,0.2)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] sm:flex-initial sm:min-w-[136px]"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />
+                      </a>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View GitHub repository for ${project.title}`}
+                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#D4AF37]/30 bg-white/[0.02] px-4 py-2 text-[12px] font-semibold tracking-[0.04em] text-[#F3E5AB] transition-all duration-200 hover:border-[#D4AF37]/65 hover:bg-[#D4AF37]/[0.1] active:scale-[0.98] sm:flex-initial sm:min-w-[136px]"
+                      >
+                        <Github size={15} aria-hidden="true" />
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </m.article>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-[1px] w-full bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
     </section>
   );
 });

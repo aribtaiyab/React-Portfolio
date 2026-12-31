@@ -82,15 +82,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
-    // Check environment variables inside handler (prevents module crash if env var is missing)
+    // Verify environment variables
     const apiKey = process.env.EMAIL_API_KEY;
-    const toEmail = process.env.CONTACT_EMAIL || 'aribtayab@gmail.com';
-
     if (!apiKey) {
       console.error('Server Configuration Error: EMAIL_API_KEY environment variable is not configured.');
       return res.status(500).json({
         success: false,
-        message: 'Email service is temporarily unavailable.'
+        message: 'Email service is not configured.'
+      });
+    }
+
+    const toEmail = process.env.CONTACT_EMAIL;
+    if (!toEmail) {
+      console.error('Server Configuration Error: CONTACT_EMAIL environment variable is not configured.');
+      return res.status(500).json({
+        success: false,
+        message: 'Contact email is not configured.'
       });
     }
 
@@ -105,22 +112,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
 
     if (error) {
-      console.error('Resend API error:', error);
+      console.error('Resend API Error:', error);
       return res.status(500).json({
         success: false,
-        message: 'Unable to send your message right now. Please try again later.'
+        message: 'Unable to send your message right now.'
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: 'Message sent successfully!'
+      message: 'Message sent successfully'
     });
   } catch (error) {
     console.error('Unhandled server error in contact API:', error);
     return res.status(500).json({
       success: false,
-      message: 'Unable to send your message right now. Please try again later.'
+      message: 'Unable to send your message right now.'
     });
   }
 }
